@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengingat Minum Air 💧</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #a2d2ff, #cdb4db);
+      color: #333;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .counter {
+      font-size: 4rem;
+      font-weight: bold;
+      color: #0077b6;
+      margin: 10px 0;
+    }
+
+    button {
+      background-color: #00b4d8;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 20px 60px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      background-color: #0096c7;
+      transform: scale(1.05);
+    }
+
+    .reset-btn {
+      margin-top: 20px;
+      background-color: #ff595e;
+      padding: 10px 25px;
+      font-size: 1rem;
+      border-radius: 20px;
+    }
+
+    .reset-btn:hover {
+      background-color: #ef233c;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>💧 Pengingat Minum Air 💧</h1>
+  <p>Tekan tombol di bawah setiap kali kamu minum segelas air!</p>
+  
+  <div class="counter" id="counter">0</div>
+  <button id="drinkBtn">Saya Sudah Minum!</button>
+  <button class="reset-btn" id="resetBtn">Reset Hari Ini</button>
+  
+  <footer>Stay hydrated & stay healthy 🩵</footer>
+
+  <script>
+    const counterDisplay = document.getElementById('counter');
+    const drinkBtn = document.getElementById('drinkBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // Ambil jumlah gelas dari localStorage
+    let count = parseInt(localStorage.getItem('drinkCount')) || 0;
+    counterDisplay.textContent = count;
+
+    // Saat tombol diklik
+    drinkBtn.addEventListener('click', () => {
+      count++;
+      counterDisplay.textContent = count;
+      localStorage.setItem('drinkCount', count);
+    });
+
+    // Reset harian
+    resetBtn.addEventListener('click', () => {
+      if (confirm('Yakin ingin reset jumlah minum hari ini?')) {
+        count = 0;
+        counterDisplay.textContent = count;
+        localStorage.setItem('drinkCount', count);
+      }
+    });
+  </script>
+</body>
+</html>
